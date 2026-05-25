@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 1 - JS Fundamentals</title>
+    <style>
+      body {
+        font-family: monospace;
+        color: black;
+        padding: 20px;
+      }
+      h1 {
+        color: #fff;
+      }
+      h2 {
+        color: green;
+        margin-top: 30px;
+      }
+      .output {
+        border-left: 4px solid black;
+        padding: 12px;
+        margin: 8px 0;
+        border-radius: 4px;
+      }
+      .label {
+        color: black;
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>JS Fundamentals</h1>
+    <div id="app"></div>
+
+    <script>
+      const app = document.getElementById("app");
+
+      function display(label, value) {
+        const block = document.createElement("div");
+        block.className = "output";
+        block.innerHTML = `<div class="label">${label}</div><div>${JSON.stringify(
+          value
+        )}</div>`;
+        app.appendChild(block);
+        console.log(`[${label}]`, value);
+      }
+
+      // let vs const
+      //let can be assigned const cant
+      const heading1 = document.createElement("h2");
+      heading1.textContent = " let vs const";
+      app.appendChild(heading1);
+
+      let age = 20;
+      age = 21; // let reassigned
+      const name = "Ada";
+
+      display("let age (reassigned to 21)", age);
+      display("const name (cannot change)", name);
+
+      // Scope
+      const heading2 = document.createElement("h2");
+      heading2.textContent = " Scope";
+      app.appendChild(heading2);
+
+      let outside = "I am global";
+      function scopeDemo() {
+        let inside = "I am local";
+        console.log("[scope] inside function:", inside);
+        return `outside: "${outside}" | inside: "${inside}"`;
+      }
+      display("Scope demo", scopeDemo());
+      // console.log(inside) would throw an error because it only  accessed in the the block it was created
+
+      //  Arrow Functions
+      const heading3 = document.createElement("h2");
+      heading3.textContent = " Arrow Functions";
+      app.appendChild(heading3);
+
+      const greet = (person) => `Hello, ${person}`;
+      const square = (n) => n * n;
+      const add = (a, b) => a + b;
+
+      display('greet("Tochukwu")', greet("Tochukwu"));
+      display("square(7)", square(7));
+      display("add(4, 9)", add(4, 9));
+
+      //  Arrays & Array Methods
+      const heading4 = document.createElement("h2");
+      heading4.textContent = "Arrays & Array Methods";
+      app.appendChild(heading4);
+
+      const scores = [45, 78, 92, 60, 88, 34];
+
+      const passed = scores.filter((s) => s >= 50);
+      const double = scores.map((s) => s * 2);
+      const total = scores.reduce((acc, s) => acc + s, 0);
+      const average = total / scores.length;
+      const topScore = scores.find((s) => s > 85);
+
+      display("Original scores", scores);
+      display("filter (≥50 passed)", passed);
+      display("map (doubled)", double);
+      display("reduce (total)", total);
+      display("average", average.toFixed(2));
+      display("find (first score >85)", topScore);
+
+      // Objects
+      const heading5 = document.createElement("h2");
+      heading5.textContent = " Objects";
+      app.appendChild(heading5);
+
+      const student = {
+        name: "Tochukwu",
+        age: 21,
+        course: "Frontend Advanced",
+        greet: function () {
+          return `Hi, I'm ${this.name} studying ${this.course}`;
+        },
+      };
+
+      display("student object", {
+        name: student.name,
+        age: student.age,
+        course: student.course,
+      });
+      display("student.greet()", student.greet());
+
+      // Destructuring
+      const { name: studentName, course } = student;
+      display("destructured name", studentName);
+      display("destructured course", course);
+
+      console.log(" Week 1 concepts demonstrated!");
+    </script>
+  </body>
+</html>
